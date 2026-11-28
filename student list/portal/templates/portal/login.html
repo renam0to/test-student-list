@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; margin-top: 100px; background: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 300px; }
+        input { width: 100%; padding: 8px; margin: 8px 0 16px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .admin-btn { display: block; text-align: center; margin-top: 15px; padding: 10px; background: #0066cc; color: white; text-decoration: none; border-radius: 4px; }
+        .admin-btn:hover { background: #0052a3; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Student Portal</h2>
+        <form onsubmit="return false;">
+            <label>Username</label>
+            <input type="text" placeholder="Enter username">
+            <label>Password</label>
+            <input type="password" placeholder="Enter password">
+            <button type="submit">Log In</button>
+        </form>
+        <hr style="margin: 20px 0;">
+        <a href="{% url 'student_list' %}" class="admin-btn">Log in as Admin</a>
+    </div>
+</body>
+</html>

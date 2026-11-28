@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BSIT Roster</title>
+    <style>
+        :root {
+            --paper: #f7f4ee;
+            --surface: #fffdf9;
+            --ink: #1e1d1b;
+            --muted: #6e6a63;
+            --line: #dcd6ca;
+            --accent: #1d4ed8;
+            --accent-soft: #e8eefc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 48px 24px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+        }
+
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 14px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .topbar .tag {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 640px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .roster {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .roster-head {
+            padding: 12px 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            background: #f2eee6;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: var(--ink);
+            border-bottom: 1px solid var(--line);
+            transition: background 0.15s ease;
+        }
+
+        .student-item:last-child { border-bottom: none; }
+
+        .student-item:hover {
+            background: #f5f1e8;
+        }
+
+        .student-item.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .student-item .arrow {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .student-item.active .arrow {
+            color: var(--accent);
+        }
+
+        .profile {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 20px 22px;
+        }
+
+        .profile h2 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+        }
+
+        .profile .sub {
+            margin: 0 0 18px 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .field {
+            padding: 10px 0;
+            border-top: 1px dashed var(--line);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+        .field-value {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .empty-note {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .footer-nav {
+            margin-top: 28px;
+        }
+
+        .back-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 2px;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <h1>BSIT Students</h1>
+            <span class="tag">Admin View</span>
+        </header>
+
+        <div class="grid">
+            <section class="roster">
+                <div class="roster-head">Select a student</div>
+                {% for student in students %}
+                    <a href="?student={{ student.id }}"
+                       class="student-item {% if selected_student and selected_student.id == student.id %}active{% endif %}">
+                        <span>{{ student.name }}</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                {% endfor %}
+            </section>
+
+            <section class="profile">
+                {% if selected_student %}
+                    <h2>{{ selected_student.name }}</h2>
+                    <p class="sub">Student Record</p>
+
+                    <div class="field">
+                        <span class="field-label">Name</span>
+                        <span class="field-value">{{ selected_student.name }}</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Course, Year &amp; Section</span>
+                        <span class="field-value">{{ selected_student.course_section }}</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Birthday</span>
+                        <span class="field-value">{{ selected_student.birthday }}</span>
+                    </div>
+                {% else %}
+                    <p class="empty-note">Pick someone on the left to see their name, course, year and section, and birthday.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="footer-nav">
+            <a href="{% url 'login' %}" class="back-link">&larr; Back to login</a>
+        </div>
+    </div>
+</body>
+</html>
